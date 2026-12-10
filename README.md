@@ -178,13 +178,6 @@ Assertions are written for the output flags and internal counters, bound to the 
 
 ---
 
-## 🐞 Bug Report
-
-| # | Description | Detected by | RTL before | RTL after |
-|---|-------------|-------------|------------|-----------|
-| 1 | *Describe the bug* | *Assertion / scoreboard* | *snippet* | *snippet* |
-
----
 
 ## 📂 Repository Structure
 
@@ -241,25 +234,9 @@ coverage report -detail -cvg -directive -codeAll
 
 ---
 
-## 📊 Results
 
-*Fill in after your final run.*
-
-| Metric | Result |
-|--------|--------|
-| Correct / error count | |
-| Code coverage | |
-| Functional coverage | |
-| Assertion coverage | |
-
----
 
 ## 👤 Author
 
-*Your name* · [GitHub](https://github.com/IslamSayedd)
+*Islam Sayed* · [GitHub](https://github.com/IslamSayedd)
 
----
-
-## 📜 License
-
-Add a license of your choice before making the repository public.
