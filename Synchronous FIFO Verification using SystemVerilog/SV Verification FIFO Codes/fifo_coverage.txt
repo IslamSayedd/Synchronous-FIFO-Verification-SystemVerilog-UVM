@@ -1,0 +1,863 @@
+Coverage Report by instance with details
+
+=================================================================================
+=== Instance: /FIFO_top/DUT
+=== Design Unit: work.FIFO
+=================================================================================
+
+Assertion Coverage:
+    Assertions                      13        13         0   100.00%
+--------------------------------------------------------------------
+Name                 File(Line)                   Failure      Pass 
+                                                  Count        Count
+--------------------------------------------------------------------
+/FIFO_top/DUT/rst_n_assert
+                     FIFO.sv(112)                       0          1
+/FIFO_top/DUT/write_assert
+                     FIFO.sv(121)                       0          1
+/FIFO_top/DUT/overflow_assert
+                     FIFO.sv(129)                       0          1
+/FIFO_top/DUT/read_assert
+                     FIFO.sv(137)                       0          1
+/FIFO_top/DUT/underflow_assert
+                     FIFO.sv(144)                       0          1
+/FIFO_top/DUT/count_increment_assert
+                     FIFO.sv(152)                       0          1
+/FIFO_top/DUT/count_decrement_assert
+                     FIFO.sv(160)                       0          1
+/FIFO_top/DUT/full_assert
+                     FIFO.sv(167)                       0          1
+/FIFO_top/DUT/almost_full_assert
+                     FIFO.sv(174)                       0          1
+/FIFO_top/DUT/empty_assert
+                     FIFO.sv(181)                       0          1
+/FIFO_top/DUT/almost_empty_assert
+                     FIFO.sv(188)                       0          1
+/FIFO_top/DUT/wr_ptr_assert
+                     FIFO.sv(196)                       0          1
+/FIFO_top/DUT/rd_ptr_assert
+                     FIFO.sv(204)                       0          1
+Branch Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Branches                        33        33         0   100.00%
+
+================================Branch Details================================
+
+Branch Coverage for instance /FIFO_top/DUT
+
+    Line         Item                      Count     Source 
+    ----         ----                      -----     ------ 
+  File FIFO.sv
+------------------------------------IF Branch------------------------------------
+    43                                      1015     Count coming in to IF
+    43              1                         29     	if (!rst_n) begin
+    48              1                        373     	else if (wr_en && (count < FIFO_DEPTH)) begin
+    54              1                        613     	else begin 
+Branch totals: 3 hits of 3 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    56                                       613     Count coming in to IF
+    56              1                        316     		if (full && wr_en) //fix
+    58              1                        297     		else
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    64                                       714     Count coming in to IF
+    64              1                         29     	if (!rst_n) begin
+    68              1                        271     	else if (rd_en && (count != 0)) begin
+    73              1                        414     	else begin 
+Branch totals: 3 hits of 3 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    74                                       414     Count coming in to IF
+    74              1                          7     		if (empty && rd_en) //fix
+    76              1                        407     		else
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    82                                       854     Count coming in to IF
+    82              1                         29     	if (!rst_n) begin
+    85              1                        825     	else begin
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    86                                       825     Count coming in to IF
+    86              1                        273     		if	( ({wr_en, rd_en} == 2'b10) && (!full)) 
+    88              1                         87     		else if ( ({wr_en, rd_en} == 2'b01) && (!empty))
+    90              1                         88     		else if ( ({wr_en, rd_en} == 2'b11) && (full)) //fix
+    92              1                          4     		else if ( ({wr_en, rd_en} == 2'b11) && (empty)) //fix
+                                             373     All False Count
+Branch totals: 5 hits of 5 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    97                                       467     Count coming in to IF
+    97              1                        134     assign full = (count == FIFO_DEPTH)? 1 : 0;
+    97              2                        333     assign full = (count == FIFO_DEPTH)? 1 : 0;
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    98                                       467     Count coming in to IF
+    98              1                         19     assign empty = (count == 0)? 1 : 0;
+    98              2                        448     assign empty = (count == 0)? 1 : 0;
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    99                                       467     Count coming in to IF
+    99              1                        162     assign almostfull = (count == FIFO_DEPTH-1)? 1 : 0; //fix
+    99              2                        305     assign almostfull = (count == FIFO_DEPTH-1)? 1 : 0; //fix
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    100                                      467     Count coming in to IF
+    100             1                         21     assign almostempty = (count == 1)? 1 : 0;
+    100             2                        446     assign almostempty = (count == 1)? 1 : 0;
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    101                                      495     Count coming in to IF
+    101             1                         29     assign count_increment = (!rst_n)? 0 : (count - 1) ;
+    101             2                        466     assign count_increment = (!rst_n)? 0 : (count - 1) ;
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    102                                      415     Count coming in to IF
+    102             1                         28     assign wr_ptr__before = (!rst_n)? 0 : (wr_ptr - 1) ;
+    102             2                        387     assign wr_ptr__before = (!rst_n)? 0 : (wr_ptr - 1) ;
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    103                                      314     Count coming in to IF
+    103             1                         29     assign rd_ptr__before = (!rst_n)? 0 : (rd_ptr - 1) ;
+    103             2                        285     assign rd_ptr__before = (!rst_n)? 0 : (rd_ptr - 1) ;
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    104                                      495     Count coming in to IF
+    104             1                         29     assign count_decrement = (!rst_n)? 0 : (count + 1) ;
+    104             2                        466     assign count_decrement = (!rst_n)? 0 : (count + 1) ;
+Branch totals: 2 hits of 2 branches = 100.00%
+
+
+Condition Coverage:
+    Enabled Coverage              Bins   Covered    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Conditions                      24        24         0   100.00%
+
+================================Condition Details================================
+
+Condition Coverage for instance /FIFO_top/DUT --
+
+  File FIFO.sv
+----------------Focused Condition View-------------------
+Line       48 Item    1  (wr_en && (count < 8))
+Condition totals: 2 of 2 input terms covered = 100.00%
+
+   Input Term   Covered  Reason for no coverage   Hint
+  -----------  --------  -----------------------  --------------
+        wr_en         Y
+  (count < 8)         Y
+
+     Rows:       Hits  FEC Target            Non-masking condition(s)      
+ ---------  ---------  --------------------  -------------------------     
+  Row   1:          1  wr_en_0               -                             
+  Row   2:          1  wr_en_1               (count < 8)                   
+  Row   3:          1  (count < 8)_0         wr_en                         
+  Row   4:          1  (count < 8)_1         wr_en                         
+
+----------------Focused Condition View-------------------
+Line       56 Item    1  (full && wr_en)
+Condition totals: 2 of 2 input terms covered = 100.00%
+
+  Input Term   Covered  Reason for no coverage   Hint
+ -----------  --------  -----------------------  --------------
+        full         Y
+       wr_en         Y
+
+     Rows:       Hits  FEC Target            Non-masking condition(s)      
+ ---------  ---------  --------------------  -------------------------     
+  Row   1:          1  full_0                -                             
+  Row   2:          1  full_1                wr_en                         
+  Row   3:          1  wr_en_0               full                          
+  Row   4:          1  wr_en_1               full                          
+
+----------------Focused Condition View-------------------
+Line       68 Item    1  (rd_en && (count != 0))
+Condition totals: 2 of 2 input terms covered = 100.00%
+
+    Input Term   Covered  Reason for no coverage   Hint
+   -----------  --------  -----------------------  --------------
+         rd_en         Y
+  (count != 0)         Y
+
+     Rows:       Hits  FEC Target            Non-masking condition(s)      
+ ---------  ---------  --------------------  -------------------------     
+  Row   1:          1  rd_en_0               -                             
+  Row   2:          1  rd_en_1               (count != 0)                  
+  Row   3:          1  (count != 0)_0        rd_en                         
+  Row   4:          1  (count != 0)_1        rd_en                         
+
+----------------Focused Condition View-------------------
+Line       74 Item    1  (empty && rd_en)
+Condition totals: 2 of 2 input terms covered = 100.00%
+
+  Input Term   Covered  Reason for no coverage   Hint
+ -----------  --------  -----------------------  --------------
+       empty         Y
+       rd_en         Y
+
+     Rows:       Hits  FEC Target            Non-masking condition(s)      
+ ---------  ---------  --------------------  -------------------------     
+  Row   1:          1  empty_0               -                             
+  Row   2:          1  empty_1               rd_en                         
+  Row   3:          1  rd_en_0               empty                         
+  Row   4:          1  rd_en_1               empty                         
+
+----------------Focused Condition View-------------------
+Line       86 Item    1  ((~rd_en && wr_en) && ~full)
+Condition totals: 3 of 3 input terms covered = 100.00%
+
+  Input Term   Covered  Reason for no coverage   Hint
+ -----------  --------  -----------------------  --------------
+       rd_en         Y
+       wr_en         Y
+        full         Y
+
+     Rows:       Hits  FEC Target            Non-masking condition(s)      
+ ---------  ---------  --------------------  -------------------------     
+  Row   1:          1  rd_en_0               (~full && wr_en)              
+  Row   2:          1  rd_en_1               -                             
+  Row   3:          1  wr_en_0               ~rd_en                        
+  Row   4:          1  wr_en_1               (~full && ~rd_en)             
+  Row   5:          1  full_0                (~rd_en && wr_en)             
+  Row   6:          1  full_1                (~rd_en && wr_en)             
+
+----------------Focused Condition View-------------------
+Line       88 Item    1  ((rd_en && ~wr_en) && ~empty)
+Condition totals: 3 of 3 input terms covered = 100.00%
+
+  Input Term   Covered  Reason for no coverage   Hint
+ -----------  --------  -----------------------  --------------
+       rd_en         Y
+       wr_en         Y
+       empty         Y
+
+     Rows:       Hits  FEC Target            Non-masking condition(s)      
+ ---------  ---------  --------------------  -------------------------     
+  Row   1:          1  rd_en_0               -                             
+  Row   2:          1  rd_en_1               (~empty && ~wr_en)            
+  Row   3:          1  wr_en_0               (~empty && rd_en)             
+  Row   4:          1  wr_en_1               rd_en                         
+  Row   5:          1  empty_0               (rd_en && ~wr_en)             
+  Row   6:          1  empty_1               (rd_en && ~wr_en)             
+
+----------------Focused Condition View-------------------
+Line       90 Item    1  ((rd_en && wr_en) && full)
+Condition totals: 3 of 3 input terms covered = 100.00%
+
+  Input Term   Covered  Reason for no coverage   Hint
+ -----------  --------  -----------------------  --------------
+       rd_en         Y
+       wr_en         Y
+        full         Y
+
+     Rows:       Hits  FEC Target            Non-masking condition(s)      
+ ---------  ---------  --------------------  -------------------------     
+  Row   1:          1  rd_en_0               -                             
+  Row   2:          1  rd_en_1               (full && wr_en)               
+  Row   3:          1  wr_en_0               rd_en                         
+  Row   4:          1  wr_en_1               (full && rd_en)               
+  Row   5:          1  full_0                (rd_en && wr_en)              
+  Row   6:          1  full_1                (rd_en && wr_en)              
+
+----------------Focused Condition View-------------------
+Line       92 Item    1  ((rd_en && wr_en) && empty)
+Condition totals: 3 of 3 input terms covered = 100.00%
+
+  Input Term   Covered  Reason for no coverage   Hint
+ -----------  --------  -----------------------  --------------
+       rd_en         Y
+       wr_en         Y
+       empty         Y
+
+     Rows:       Hits  FEC Target            Non-masking condition(s)      
+ ---------  ---------  --------------------  -------------------------     
+  Row   1:          1  rd_en_0               -                             
+  Row   2:          1  rd_en_1               (empty && wr_en)              
+  Row   3:          1  wr_en_0               rd_en                         
+  Row   4:          1  wr_en_1               (empty && rd_en)              
+  Row   5:          1  empty_0               (rd_en && wr_en)              
+  Row   6:          1  empty_1               (rd_en && wr_en)              
+
+----------------Focused Condition View-------------------
+Line       97 Item    1  (count == 8)
+Condition totals: 1 of 1 input term covered = 100.00%
+
+    Input Term   Covered  Reason for no coverage   Hint
+   -----------  --------  -----------------------  --------------
+  (count == 8)         Y
+
+     Rows:       Hits  FEC Target            Non-masking condition(s)      
+ ---------  ---------  --------------------  -------------------------     
+  Row   1:          1  (count == 8)_0        -                             
+  Row   2:          1  (count == 8)_1        -                             
+
+----------------Focused Condition View-------------------
+Line       98 Item    1  (count == 0)
+Condition totals: 1 of 1 input term covered = 100.00%
+
+    Input Term   Covered  Reason for no coverage   Hint
+   -----------  --------  -----------------------  --------------
+  (count == 0)         Y
+
+     Rows:       Hits  FEC Target            Non-masking condition(s)      
+ ---------  ---------  --------------------  -------------------------     
+  Row   1:          1  (count == 0)_0        -                             
+  Row   2:          1  (count == 0)_1        -                             
+
+----------------Focused Condition View-------------------
+Line       99 Item    1  (count == (8 - 1))
+Condition totals: 1 of 1 input term covered = 100.00%
+
+          Input Term   Covered  Reason for no coverage   Hint
+         -----------  --------  -----------------------  --------------
+  (count == (8 - 1))         Y
+
+     Rows:       Hits  FEC Target            Non-masking condition(s)      
+ ---------  ---------  --------------------  -------------------------     
+  Row   1:          1  (count == (8 - 1))_0  -                             
+  Row   2:          1  (count == (8 - 1))_1  -                             
+
+----------------Focused Condition View-------------------
+Line       100 Item    1  (count == 1)
+Condition totals: 1 of 1 input term covered = 100.00%
+
+    Input Term   Covered  Reason for no coverage   Hint
+   -----------  --------  -----------------------  --------------
+  (count == 1)         Y
+
+     Rows:       Hits  FEC Target            Non-masking condition(s)      
+ ---------  ---------  --------------------  -------------------------     
+  Row   1:          1  (count == 1)_0        -                             
+  Row   2:          1  (count == 1)_1        -                             
+
+
+
+Directive Coverage:
+    Directives                      13        13         0   100.00%
+
+DIRECTIVE COVERAGE:
+--------------------------------------------------------------------------------------------
+Name                                     Design Design   Lang File(Line)      Hits Status    
+                                         Unit   UnitType                                     
+--------------------------------------------------------------------------------------------
+/FIFO_top/DUT/rst_n_cvg                  FIFO   Verilog  SVA  FIFO.sv(113)      14 Covered   
+/FIFO_top/DUT/write_cvg                  FIFO   Verilog  SVA  FIFO.sv(122)     368 Covered   
+/FIFO_top/DUT/overflow_cvg               FIFO   Verilog  SVA  FIFO.sv(130)     312 Covered   
+/FIFO_top/DUT/read_cvg                   FIFO   Verilog  SVA  FIFO.sv(138)     268 Covered   
+/FIFO_top/DUT/underflow_cvg              FIFO   Verilog  SVA  FIFO.sv(145)       7 Covered   
+/FIFO_top/DUT/count_increment_cvg        FIFO   Verilog  SVA  FIFO.sv(153)     274 Covered   
+/FIFO_top/DUT/count_decrement_cvg        FIFO   Verilog  SVA  FIFO.sv(161)     174 Covered   
+/FIFO_top/DUT/full_cvg                   FIFO   Verilog  SVA  FIFO.sv(168)     443 Covered   
+/FIFO_top/DUT/almost_full_cvg            FIFO   Verilog  SVA  FIFO.sv(175)     287 Covered   
+/FIFO_top/DUT/empty_cvg                  FIFO   Verilog  SVA  FIFO.sv(182)      39 Covered   
+/FIFO_top/DUT/almost_empty_cvg           FIFO   Verilog  SVA  FIFO.sv(189)      33 Covered   
+/FIFO_top/DUT/wr_ptr_cvg                 FIFO   Verilog  SVA  FIFO.sv(197)     313 Covered   
+/FIFO_top/DUT/rd_ptr_cvg                 FIFO   Verilog  SVA  FIFO.sv(205)     233 Covered   
+Statement Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Statements                      38        38         0   100.00%
+
+================================Statement Details================================
+
+Statement Coverage for instance /FIFO_top/DUT --
+
+    Line         Item                      Count     Source 
+    ----         ----                      -----     ------ 
+  File FIFO.sv
+    1                                                module FIFO( FIFO_interface.DUT fifo );
+    2                                                
+    3                                                parameter FIFO_WIDTH = 16;
+    4                                                parameter FIFO_DEPTH = 8;
+    5                                                logic [FIFO_WIDTH-1:0] data_in;
+    6                                                logic clk, rst_n, wr_en, rd_en;
+    7                                                logic [FIFO_WIDTH-1:0] data_out;
+    8                                                logic wr_ack, overflow , underflow ;
+    9                                                logic full, empty, almostfull, almostempty;
+    10                                               
+    11                                                
+    12                                               localparam max_fifo_addr = $clog2(FIFO_DEPTH);
+    13                                               
+    14                                               reg [FIFO_WIDTH-1:0] mem [FIFO_DEPTH-1:0];
+    15                                               
+    16                                               reg [max_fifo_addr-1:0] wr_ptr = 0 ; 
+    17                                               reg [max_fifo_addr-1:0] rd_ptr = 0 ;
+    18                                               reg [max_fifo_addr:0] count = 0;
+    19                                               
+    20                                               logic  [max_fifo_addr:0] count_increment;
+    21                                               logic  [max_fifo_addr-1:0] wr_ptr__before ; 
+    22                                               logic  [max_fifo_addr-1:0] rd_ptr__before ;
+    23                                               logic  [max_fifo_addr:0] count_decrement;
+    24                                               
+    25              1                       2003     assign clk=fifo.clk;
+    26              1                       1001     assign data_in=fifo.data_in;
+    27              1                         30     assign rst_n=fifo.rst_n;
+    28              1                        441     assign wr_en=fifo.wr_en;
+    29              1                        393     assign rd_en=fifo.rd_en;
+    30                                               assign fifo.data_out=data_out;
+    31                                               assign fifo.wr_ack=wr_ack;
+    32                                               assign fifo.overflow=overflow;
+    33                                               assign fifo.full=full;
+    34                                               assign fifo.empty=empty;
+    35                                               assign fifo.almostfull=almostfull;
+    36                                               assign fifo.almostempty=almostempty;
+    37                                               assign fifo.underflow=underflow;
+    38                                               assign fifo.count = count;
+    39                                               assign fifo.wr_ptr = wr_ptr;
+    40                                               assign fifo.rd_ptr = rd_ptr;
+    41                                               
+    42              1                       1015     always @(posedge clk or negedge rst_n) begin
+    43                                               	if (!rst_n) begin
+    44              1                         29     		wr_ptr <= 0;
+    45              1                         29     		overflow <= 0;  //fix
+    46              1                         29     		wr_ack <= 0;  //fix
+    47                                               	end
+    48                                               	else if (wr_en && (count < FIFO_DEPTH)) begin
+    49              1                        373     		mem[wr_ptr] <= data_in;
+    50              1                        373     		wr_ack <= 1;
+    51              1                        373     		wr_ptr = (wr_ptr + 1)%FIFO_DEPTH; //fix
+    52              1                        373     		overflow <= 0; //fix
+    53                                               	end
+    54                                               	else begin 
+    55              1                        613     		wr_ack <= 0; 
+    56                                               		if (full && wr_en) //fix
+    57              1                        316     			overflow <= 1;
+    58                                               		else
+    59              1                        297     			overflow <= 0;
+    60                                               	end
+    61                                               end
+    62                                               
+    63              1                        714     always @(posedge clk or negedge rst_n) begin
+    64                                               	if (!rst_n) begin
+    65              1                         29     		rd_ptr <= 0;
+    66              1                         29     		underflow <=0 ; //fix
+    67                                               	end
+    68                                               	else if (rd_en && (count != 0)) begin
+    69              1                        271     		data_out <= mem[rd_ptr];
+    70              1                        271     		rd_ptr = (rd_ptr + 1)%FIFO_DEPTH;  //fix
+    71              1                        271     		underflow <=0 ; //fix
+    72                                               	end
+    73                                               	else begin 
+    74                                               		if (empty && rd_en) //fix
+    75              1                          7     			underflow <= 1;
+    76                                               		else
+    77              1                        407     			underflow <= 0;
+    78                                               	end
+    79                                               end
+    80                                               
+    81              1                        854     always @(posedge clk or negedge rst_n) begin
+    82                                               	if (!rst_n) begin
+    83              1                         29     		count <= 0;
+    84                                               	end
+    85                                               	else begin
+    86                                               		if	( ({wr_en, rd_en} == 2'b10) && (!full)) 
+    87              1                        273     			count <= count + 1;
+    88                                               		else if ( ({wr_en, rd_en} == 2'b01) && (!empty))
+    89              1                         87     			count <= count - 1;
+    90                                               		else if ( ({wr_en, rd_en} == 2'b11) && (full)) //fix
+    91              1                         88     			count <= count - 1;
+    92                                               		else if ( ({wr_en, rd_en} == 2'b11) && (empty)) //fix
+    93              1                          4     			count <= count + 1;
+    94                                               	end
+    95                                               end
+    96                                               
+    97              1                        467     assign full = (count == FIFO_DEPTH)? 1 : 0;
+    98              1                        467     assign empty = (count == 0)? 1 : 0;
+    99              1                        467     assign almostfull = (count == FIFO_DEPTH-1)? 1 : 0; //fix
+    100             1                        467     assign almostempty = (count == 1)? 1 : 0;
+    101             1                        496     assign count_increment = (!rst_n)? 0 : (count - 1) ;
+    102             1                        416     assign wr_ptr__before = (!rst_n)? 0 : (wr_ptr - 1) ;
+    103             1                        315     assign rd_ptr__before = (!rst_n)? 0 : (rd_ptr - 1) ;
+    104             1                        496     assign count_decrement = (!rst_n)? 0 : (count + 1) ;
+
+Toggle Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Toggles                        134       134         0   100.00%
+
+================================Toggle Details================================
+
+Toggle Coverage for instance /FIFO_top/DUT --
+
+                                              Node      1H->0L      0L->1H  "Coverage"
+                                              ---------------------------------------
+                                       almostempty           1           1      100.00 
+                                        almostfull           1           1      100.00 
+                                               clk           1           1      100.00 
+                                        count[3-0]           1           1      100.00 
+                              count_decrement[3-0]           1           1      100.00 
+                              count_increment[3-0]           1           1      100.00 
+                                     data_in[15-0]           1           1      100.00 
+                                    data_out[15-0]           1           1      100.00 
+                                             empty           1           1      100.00 
+                                              full           1           1      100.00 
+                                          overflow           1           1      100.00 
+                                             rd_en           1           1      100.00 
+                                       rd_ptr[2-0]           1           1      100.00 
+                               rd_ptr__before[2-0]           1           1      100.00 
+                                             rst_n           1           1      100.00 
+                                         underflow           1           1      100.00 
+                                            wr_ack           1           1      100.00 
+                                             wr_en           1           1      100.00 
+                                       wr_ptr[2-0]           1           1      100.00 
+                               wr_ptr__before[2-0]           1           1      100.00 
+
+Total Node Count     =         67 
+Toggled Node Count   =         67 
+Untoggled Node Count =          0 
+
+Toggle Coverage      =     100.00% (134 of 134 bins)
+
+=================================================================================
+=== Instance: /FIFO_top/tb
+=== Design Unit: work.FIFO_tb
+=================================================================================
+
+Assertion Coverage:
+    Assertions                       1         1         0   100.00%
+--------------------------------------------------------------------
+Name                 File(Line)                   Failure      Pass 
+                                                  Count        Count
+--------------------------------------------------------------------
+/FIFO_top/tb/#anonblk#182146786#17#4#/#ublk#182146786#17/immed__18
+                     FIFO_tb.sv(18)                     0          1
+
+=================================================================================
+=== Instance: /FIFO_top
+=== Design Unit: work.FIFO_top
+=================================================================================
+Statement Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Statements                       5         5         0   100.00%
+
+================================Statement Details================================
+
+Statement Coverage for instance /FIFO_top --
+
+    Line         Item                      Count     Source 
+    ----         ----                      -----     ------ 
+  File FIFO_top.sv
+    1                                                module FIFO_top ();
+    2                                                	import f1::*;
+    3                                                import f2::*;
+    4                                                import f3::*;
+    5                                                import shared_pck::*;
+    6                                                bit clk;
+    7               1                          1     FIFO_transaction f = new ;
+    8                                                
+    9                                                initial begin
+    10              1                          1     	clk=0;
+    11              1                          1     forever 
+    12              1                       2002     #100 clk = ~clk;
+    12              2                       2001     
+
+Toggle Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Toggles                          2         2         0   100.00%
+
+================================Toggle Details================================
+
+Toggle Coverage for instance /FIFO_top --
+
+                                              Node      1H->0L      0L->1H  "Coverage"
+                                              ---------------------------------------
+                                               clk           1           1      100.00 
+
+Total Node Count     =          1 
+Toggled Node Count   =          1 
+Untoggled Node Count =          0 
+
+Toggle Coverage      =     100.00% (2 of 2 bins)
+
+=================================================================================
+=== Instance: /f2
+=== Design Unit: work.f2
+=================================================================================
+
+Covergroup Coverage:
+    Covergroups                      1        na        na   100.00%
+        Coverpoints/Crosses         16        na        na        na
+            Covergroup Bins         25        25         0   100.00%
+----------------------------------------------------------------------------------------------------------
+Covergroup                                             Metric       Goal       Bins    Status               
+                                                                                                         
+----------------------------------------------------------------------------------------------------------
+ TYPE /f2/FIFO_coverage/fifo_cvg                      100.00%        100          -    Covered              
+    covered/total bins:                                    25         25          -                      
+    missing/total bins:                                     0         25          -                      
+    % Hit:                                            100.00%        100          -                      
+    Coverpoint wr_cp                                  100.00%        100          -    Covered              
+        covered/total bins:                                 2          2          -                      
+        missing/total bins:                                 0          2          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin low_wr_en                                     311          1          -    Covered              
+        bin high_wr_en                                    689          1          -    Covered              
+    Coverpoint rd_cp                                  100.00%        100          -    Covered              
+        covered/total bins:                                 2          2          -                      
+        missing/total bins:                                 0          2          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin low_rd_en                                     722          1          -    Covered              
+        bin high_rd_en                                    278          1          -    Covered              
+    Coverpoint wr_ack_cp                              100.00%        100          -    Covered              
+        covered/total bins:                                 2          2          -                      
+        missing/total bins:                                 0          2          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin low_wr_ack                                    627          1          -    Covered              
+        bin high_wr_ack                                   373          1          -    Covered              
+    Coverpoint overflow_cp                            100.00%        100          -    Covered              
+        covered/total bins:                                 2          2          -                      
+        missing/total bins:                                 0          2          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin low_overflow                                  684          1          -    Covered              
+        bin high_overflow                                 316          1          -    Covered              
+    Coverpoint empty_cp                               100.00%        100          -    Covered              
+        covered/total bins:                                 2          2          -                      
+        missing/total bins:                                 0          2          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin low_empty                                     975          1          -    Covered              
+        bin high_empty                                     26          1          -    Covered              
+    Coverpoint full_cp                                100.00%        100          -    Covered              
+        covered/total bins:                                 2          2          -                      
+        missing/total bins:                                 0          2          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin low_full                                      549          1          -    Covered              
+        bin high_full                                     452          1          -    Covered              
+    Coverpoint underflow_cp                           100.00%        100          -    Covered              
+        covered/total bins:                                 2          2          -                      
+        missing/total bins:                                 0          2          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin low_underflow                                 993          1          -    Covered              
+        bin high_underflow                                  7          1          -    Covered              
+    Coverpoint almost_empty_cp                        100.00%        100          -    Covered              
+        covered/total bins:                                 2          2          -                      
+        missing/total bins:                                 0          2          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin low_almostempty                               968          1          -    Covered              
+        bin high_almostempty                               33          1          -    Covered              
+    Coverpoint almost_full_cp                         100.00%        100          -    Covered              
+        covered/total bins:                                 2          2          -                      
+        missing/total bins:                                 0          2          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin low_almostfull                                711          1          -    Covered              
+        bin high_almostfull                               290          1          -    Covered              
+    Cross wr_ack_cross                                100.00%        100          -    Covered              
+        covered/total bins:                                 1          1          -                      
+        missing/total bins:                                 0          1          -                      
+        % Hit:                                        100.00%        100          -                      
+        Auto, Default and User Defined Bins:
+            bin bin1                                     1000          1          -    Covered              
+    Cross overflow_cross                              100.00%        100          -    Covered              
+        covered/total bins:                                 1          1          -                      
+        missing/total bins:                                 0          1          -                      
+        % Hit:                                        100.00%        100          -                      
+        Auto, Default and User Defined Bins:
+            bin bin2                                     1000          1          -    Covered              
+    Cross empty_cross                                 100.00%        100          -    Covered              
+        covered/total bins:                                 1          1          -                      
+        missing/total bins:                                 0          1          -                      
+        % Hit:                                        100.00%        100          -                      
+        Auto, Default and User Defined Bins:
+            bin bin3                                     1000          1          -    Covered              
+    Cross full_cross                                  100.00%        100          -    Covered              
+        covered/total bins:                                 1          1          -                      
+        missing/total bins:                                 0          1          -                      
+        % Hit:                                        100.00%        100          -                      
+        Auto, Default and User Defined Bins:
+            bin bin4                                     1000          1          -    Covered              
+    Cross underflow_cross                             100.00%        100          -    Covered              
+        covered/total bins:                                 1          1          -                      
+        missing/total bins:                                 0          1          -                      
+        % Hit:                                        100.00%        100          -                      
+        Auto, Default and User Defined Bins:
+            bin bin5                                     1000          1          -    Covered              
+    Cross almostempty_cross                           100.00%        100          -    Covered              
+        covered/total bins:                                 1          1          -                      
+        missing/total bins:                                 0          1          -                      
+        % Hit:                                        100.00%        100          -                      
+        Auto, Default and User Defined Bins:
+            bin bin6                                     1000          1          -    Covered              
+    Cross almostfull_cross                            100.00%        100          -    Covered              
+        covered/total bins:                                 1          1          -                      
+        missing/total bins:                                 0          1          -                      
+        % Hit:                                        100.00%        100          -                      
+        Auto, Default and User Defined Bins:
+            bin bin7                                     1000          1          -    Covered              
+
+COVERGROUP COVERAGE:
+----------------------------------------------------------------------------------------------------------
+Covergroup                                             Metric       Goal       Bins    Status               
+                                                                                                         
+----------------------------------------------------------------------------------------------------------
+ TYPE /f2/FIFO_coverage/fifo_cvg                      100.00%        100          -    Covered              
+    covered/total bins:                                    25         25          -                      
+    missing/total bins:                                     0         25          -                      
+    % Hit:                                            100.00%        100          -                      
+    Coverpoint wr_cp                                  100.00%        100          -    Covered              
+        covered/total bins:                                 2          2          -                      
+        missing/total bins:                                 0          2          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin low_wr_en                                     311          1          -    Covered              
+        bin high_wr_en                                    689          1          -    Covered              
+    Coverpoint rd_cp                                  100.00%        100          -    Covered              
+        covered/total bins:                                 2          2          -                      
+        missing/total bins:                                 0          2          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin low_rd_en                                     722          1          -    Covered              
+        bin high_rd_en                                    278          1          -    Covered              
+    Coverpoint wr_ack_cp                              100.00%        100          -    Covered              
+        covered/total bins:                                 2          2          -                      
+        missing/total bins:                                 0          2          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin low_wr_ack                                    627          1          -    Covered              
+        bin high_wr_ack                                   373          1          -    Covered              
+    Coverpoint overflow_cp                            100.00%        100          -    Covered              
+        covered/total bins:                                 2          2          -                      
+        missing/total bins:                                 0          2          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin low_overflow                                  684          1          -    Covered              
+        bin high_overflow                                 316          1          -    Covered              
+    Coverpoint empty_cp                               100.00%        100          -    Covered              
+        covered/total bins:                                 2          2          -                      
+        missing/total bins:                                 0          2          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin low_empty                                     975          1          -    Covered              
+        bin high_empty                                     26          1          -    Covered              
+    Coverpoint full_cp                                100.00%        100          -    Covered              
+        covered/total bins:                                 2          2          -                      
+        missing/total bins:                                 0          2          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin low_full                                      549          1          -    Covered              
+        bin high_full                                     452          1          -    Covered              
+    Coverpoint underflow_cp                           100.00%        100          -    Covered              
+        covered/total bins:                                 2          2          -                      
+        missing/total bins:                                 0          2          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin low_underflow                                 993          1          -    Covered              
+        bin high_underflow                                  7          1          -    Covered              
+    Coverpoint almost_empty_cp                        100.00%        100          -    Covered              
+        covered/total bins:                                 2          2          -                      
+        missing/total bins:                                 0          2          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin low_almostempty                               968          1          -    Covered              
+        bin high_almostempty                               33          1          -    Covered              
+    Coverpoint almost_full_cp                         100.00%        100          -    Covered              
+        covered/total bins:                                 2          2          -                      
+        missing/total bins:                                 0          2          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin low_almostfull                                711          1          -    Covered              
+        bin high_almostfull                               290          1          -    Covered              
+    Cross wr_ack_cross                                100.00%        100          -    Covered              
+        covered/total bins:                                 1          1          -                      
+        missing/total bins:                                 0          1          -                      
+        % Hit:                                        100.00%        100          -                      
+        Auto, Default and User Defined Bins:
+            bin bin1                                     1000          1          -    Covered              
+    Cross overflow_cross                              100.00%        100          -    Covered              
+        covered/total bins:                                 1          1          -                      
+        missing/total bins:                                 0          1          -                      
+        % Hit:                                        100.00%        100          -                      
+        Auto, Default and User Defined Bins:
+            bin bin2                                     1000          1          -    Covered              
+    Cross empty_cross                                 100.00%        100          -    Covered              
+        covered/total bins:                                 1          1          -                      
+        missing/total bins:                                 0          1          -                      
+        % Hit:                                        100.00%        100          -                      
+        Auto, Default and User Defined Bins:
+            bin bin3                                     1000          1          -    Covered              
+    Cross full_cross                                  100.00%        100          -    Covered              
+        covered/total bins:                                 1          1          -                      
+        missing/total bins:                                 0          1          -                      
+        % Hit:                                        100.00%        100          -                      
+        Auto, Default and User Defined Bins:
+            bin bin4                                     1000          1          -    Covered              
+    Cross underflow_cross                             100.00%        100          -    Covered              
+        covered/total bins:                                 1          1          -                      
+        missing/total bins:                                 0          1          -                      
+        % Hit:                                        100.00%        100          -                      
+        Auto, Default and User Defined Bins:
+            bin bin5                                     1000          1          -    Covered              
+    Cross almostempty_cross                           100.00%        100          -    Covered              
+        covered/total bins:                                 1          1          -                      
+        missing/total bins:                                 0          1          -                      
+        % Hit:                                        100.00%        100          -                      
+        Auto, Default and User Defined Bins:
+            bin bin6                                     1000          1          -    Covered              
+    Cross almostfull_cross                            100.00%        100          -    Covered              
+        covered/total bins:                                 1          1          -                      
+        missing/total bins:                                 0          1          -                      
+        % Hit:                                        100.00%        100          -                      
+        Auto, Default and User Defined Bins:
+            bin bin7                                     1000          1          -    Covered              
+
+TOTAL COVERGROUP COVERAGE: 100.00%  COVERGROUP TYPES: 1
+
+DIRECTIVE COVERAGE:
+--------------------------------------------------------------------------------------------
+Name                                     Design Design   Lang File(Line)      Hits Status    
+                                         Unit   UnitType                                     
+--------------------------------------------------------------------------------------------
+/FIFO_top/DUT/rst_n_cvg                  FIFO   Verilog  SVA  FIFO.sv(113)      14 Covered   
+/FIFO_top/DUT/write_cvg                  FIFO   Verilog  SVA  FIFO.sv(122)     368 Covered   
+/FIFO_top/DUT/overflow_cvg               FIFO   Verilog  SVA  FIFO.sv(130)     312 Covered   
+/FIFO_top/DUT/read_cvg                   FIFO   Verilog  SVA  FIFO.sv(138)     268 Covered   
+/FIFO_top/DUT/underflow_cvg              FIFO   Verilog  SVA  FIFO.sv(145)       7 Covered   
+/FIFO_top/DUT/count_increment_cvg        FIFO   Verilog  SVA  FIFO.sv(153)     274 Covered   
+/FIFO_top/DUT/count_decrement_cvg        FIFO   Verilog  SVA  FIFO.sv(161)     174 Covered   
+/FIFO_top/DUT/full_cvg                   FIFO   Verilog  SVA  FIFO.sv(168)     443 Covered   
+/FIFO_top/DUT/almost_full_cvg            FIFO   Verilog  SVA  FIFO.sv(175)     287 Covered   
+/FIFO_top/DUT/empty_cvg                  FIFO   Verilog  SVA  FIFO.sv(182)      39 Covered   
+/FIFO_top/DUT/almost_empty_cvg           FIFO   Verilog  SVA  FIFO.sv(189)      33 Covered   
+/FIFO_top/DUT/wr_ptr_cvg                 FIFO   Verilog  SVA  FIFO.sv(197)     313 Covered   
+/FIFO_top/DUT/rd_ptr_cvg                 FIFO   Verilog  SVA  FIFO.sv(205)     233 Covered   
+
+TOTAL DIRECTIVE COVERAGE: 100.00%  COVERS: 13
+
+ASSERTION RESULTS:
+--------------------------------------------------------------------
+Name                 File(Line)                   Failure      Pass 
+                                                  Count        Count
+--------------------------------------------------------------------
+/FIFO_top/DUT/rst_n_assert
+                     FIFO.sv(112)                       0          1
+/FIFO_top/DUT/write_assert
+                     FIFO.sv(121)                       0          1
+/FIFO_top/DUT/overflow_assert
+                     FIFO.sv(129)                       0          1
+/FIFO_top/DUT/read_assert
+                     FIFO.sv(137)                       0          1
+/FIFO_top/DUT/underflow_assert
+                     FIFO.sv(144)                       0          1
+/FIFO_top/DUT/count_increment_assert
+                     FIFO.sv(152)                       0          1
+/FIFO_top/DUT/count_decrement_assert
+                     FIFO.sv(160)                       0          1
+/FIFO_top/DUT/full_assert
+                     FIFO.sv(167)                       0          1
+/FIFO_top/DUT/almost_full_assert
+                     FIFO.sv(174)                       0          1
+/FIFO_top/DUT/empty_assert
+                     FIFO.sv(181)                       0          1
+/FIFO_top/DUT/almost_empty_assert
+                     FIFO.sv(188)                       0          1
+/FIFO_top/DUT/wr_ptr_assert
+                     FIFO.sv(196)                       0          1
+/FIFO_top/DUT/rd_ptr_assert
+                     FIFO.sv(204)                       0          1
+/FIFO_top/tb/#anonblk#182146786#17#4#/#ublk#182146786#17/immed__18
+                     FIFO_tb.sv(18)                     0          1
+
+Total Coverage By Instance (filtered view): 100.00%
+
